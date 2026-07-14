@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VYORA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#5d617c",
+                        "secondary-container": "#dadefd",
+                        "background": "#fbf9f8",
+                        "inverse-primary": "#bacbbb",
+                        "surface-container-high": "#eae8e7",
+                        "surface-tint": "#536255",
+                        "surface-bright": "#fbf9f8",
+                        "primary-container": "#a7b8a8",
+                        "inverse-surface": "#303030",
+                        "on-tertiary-container": "#4a4538",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#1f1b10",
+                        "surface-container-low": "#f5f3f3",
+                        "on-background": "#1b1c1c",
+                        "on-primary-fixed": "#101f14",
+                        "secondary-fixed": "#dde1ff",
+                        "on-primary-fixed-variant": "#3b4a3e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#cec6b5",
+                        "secondary": "#585d77",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary-fixed-variant": "#4b4639",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#bbb3a2",
+                        "secondary-fixed-dim": "#c1c5e3",
+                        "surface-dim": "#dbdad9",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed": "#d6e7d6",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#bacbbb",
+                        "surface-container": "#efeded",
+                        "on-secondary-fixed": "#151a31",
+                        "on-primary-container": "#3a493d",
+                        "on-surface-variant": "#434843",
+                        "primary": "#536255",
+                        "on-secondary": "#ffffff",
+                        "outline": "#747873",
+                        "surface-container-highest": "#e4e2e2",
+                        "surface": "#fbf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#eae2d0",
+                        "on-secondary-fixed-variant": "#41455e",
+                        "surface-variant": "#e4e2e2",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c8c1",
+                        "tertiary": "#645e50"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "section-gap": "80px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "sidebar-width": "280px",
+                        "stack-sm": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["\"Source Serif 4\""],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["\"Source Serif 4\""],
+                        "headline-md": ["\"Source Serif 4\""],
+                        "headline-lg": ["\"Source Serif 4\""],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["\"Source Serif 4\""],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .section-content {
+            display: none;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        .section-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.886);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 223, 159, 0.253);
+        }
+        .sidebar-open { transform: translateX(0) !important; }
+        
+        /* Backdrop for mobile sidebar */
+        #sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 45;
+            backdrop-filter: blur(4px);
+        }
+        #sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden font-body-md">
+<!-- Background Overlay -->
+<div class="fixed inset-0 -z-10 bg-gradient-to-br from-surface-container-low to-surface-container-highest">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 30%, var(--tw-colors-primary) 0%, transparent 40%);"></div>
+</div>
+<!-- Mobile Sidebar Overlay -->
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<!-- Mobile Top Bar -->
+<header class="lg:hidden fixed top-0 left-0 right-0 h-16 bg-surface/80 backdrop-blur-md z-40 border-b border-outline-variant/10 flex items-center justify-between px-6">
+<h1 class="font-display-lg text-2xl text-primary">VYORA</h1>
+<button class="bg-primary text-on-primary p-2 rounded-lg shadow-md flex items-center justify-center" id="sidebar-toggle" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-lowest border-r border-outline-variant/10 flex flex-col py-8 z-50 transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0" id="main-nav">
+<div class="px-8 mb-12 hidden lg:block">
+<h1 class="font-display-lg text-[40px] text-primary leading-tight">VYORA</h1>
+<p class="font-body-md text-sm text-on-surface-variant opacity-70 uppercase tracking-widest">company</p>
+</div>
+<!-- Mobile header inside sidebar -->
+<div class="lg:hidden px-8 mb-8 flex justify-between items-center">
+<div>
+<h1 class="font-display-lg text-2xl text-primary">VYORA</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant">company</p>
+</div>
+<button class="text-on-surface-variant" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex-grow overflow-y-auto">
+<ul class="space-y-1">
+<li>
+<button class="w-full nav-link flex items-center gap-4 bg-primary/10 text-primary font-bold border-l-4 border-primary px-8 py-4 transition-colors" onclick="showSection('home', this)">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body-md">Inicio</span>
+</button>
+</li>
+<li>
+<button class="w-full nav-link flex items-center gap-4 text-on-surface-variant hover:text-primary px-8 py-4 transition-colors hover:bg-surface-container-low" onclick="showSection('design', this)">
+<span class="material-symbols-outlined">palette</span>
+<span class="font-body-md">Diseño</span>
+</button>
+</li>
+<li>
+<button class="w-full nav-link flex items-center gap-4 text-on-surface-variant hover:text-primary px-8 py-4 transition-colors hover:bg-surface-container-low" onclick="showSection('cuidados', this)">
+<span class="material-symbols-outlined">eco</span>
+<span class="font-body-md">Cuidados</span>
+</button>
+</li>
+<li>
+<button class="w-full nav-link flex items-center gap-4 text-on-surface-variant hover:text-primary px-8 py-4 transition-colors hover:bg-surface-container-low" onclick="showSection('benefits', this)">
+<span class="material-symbols-outlined">spa</span>
+<span class="font-body-md">Beneficios</span>
+</button>
+</li>
+<li>
+<button class="w-full nav-link flex items-center gap-4 text-on-surface-variant hover:text-primary px-8 py-4 transition-colors hover:bg-surface-container-low" onclick="showSection('usage', this)">
+<span class="material-symbols-outlined">format_list_numbered</span>
+<span class="font-body-md">Uso</span>
+</button>
+</li>
+<li>
+<button class="w-full nav-link flex items-center gap-4 text-on-surface-variant hover:text-primary px-8 py-4 transition-colors hover:bg-surface-container-low" onclick="showSection('gallery', this)">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-body-md">Galería</span>
+</button>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-[280px] pt-24 lg:pt-32 pb-20 px-4 md:px-8 lg:px-12 min-h-screen">
+<div class="max-w-[1200px] mx-auto">
+<!-- Section: Home -->
+<section class="section-content active" id="section-home">
+<div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+<div class="order-2 lg:order-1 text-center lg:text-left">
+<span class="text-primary font-label-md tracking-widest block mb-4 lg:mb-6 uppercase">Maceta Colgante</span>
+<h2 class="font-display-lg text-4xl md:text-5xl lg:text-display-lg text-on-surface mb-6 lg:mb-8 leading-tight">Decora.<br/>Planta.<br/>Conecta.</h2>
+<p class="font-body-lg text-lg text-on-surface-variant mb-8 lg:mb-10 max-w-md mx-auto lg:mx-0">
+                        VYORA es mas que una maceta, es una pieza decorativa inspirada en la belleza de las aves. Incluye todo lo que necesitas para comenzar tu propio jardín.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-xl font-label-md hover:scale-105 transition-all shadow-lg" onclick="showSection('design', document.querySelectorAll('.nav-link')[1])">VER MODELOS</button>
+<button class="px-8 py-4 border border-outline-variant text-on-surface-variant rounded-xl font-label-md hover:bg-surface-container-low transition-all" onclick="showSection('gallery', document.querySelectorAll('.nav-link')[5])">GALERÍA</button>
+</div>
+</div>
+<div class="order-1 lg:order-2 relative group">
+<div class="absolute -inset-4 bg-primary/5 rounded-[40px] blur-2xl group-hover:bg-primary/10 transition-all duration-700"></div>
+<img alt="VYORA Planter Hero" class="relative z-10 w-full aspect-square object-cover rounded-[24px] lg:rounded-[32px] shadow-2xl" src="./VYORAIMG/maceta_victor.png"/>
+</div>
+</div>
+</section>
+<!-- Section: Diseño -->
+<section class="section-content" id="section-design">
+<div class="text-center mb-12 lg:mb-16">
+<h2 class="font-display-lg text-3xl lg:text-headline-lg text-on-surface mb-4 lg:mb-6">Elige tu modelo</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto px-4">Nuestros modelos inspirados aves</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12 lg:mb-16">
+<!-- Modelo Gorrión -->
+<div class="cursor-pointer group" onclick="selectModel('Gorrión', 'Armonía natural para espacios zen')">
+<div class="bg-white rounded-[2rem] overflow-hidden border-2 border-transparent hover:border-primary transition-all p-4 shadow-sm hover:shadow-md">
+<img alt="Modelo Gorrión" class="w-full aspect-square object-cover rounded-2xl mb-4" src="./VYORAIMG/MACETA_AMY.png"/>
+<h4 class="font-headline-sm text-center">Gorrión</h4>
+</div>
+</div>
+<!-- Modelo Colibri -->
+<div class="cursor-pointer group" onclick="selectModel('Colibrí', 'Calidez orgánica y tradicional')">
+<div class="bg-white rounded-[2rem] overflow-hidden border-2 border-transparent hover:border-primary transition-all p-4 shadow-sm hover:shadow-md">
+<img alt="Modelo Colibrí" class="w-full aspect-square object-cover rounded-2xl mb-4" src="./VYORAIMG/macetita2.png"/>
+<h4 class="font-headline-sm text-center">Colibrí</h4>
+</div>
+</div>
+<!-- Modelo Loro -->
+<div class="cursor-pointer group" onclick="selectModel('Loro', 'Serenidad moderna y minimalista')">
+<div class="bg-white rounded-[2rem] overflow-hidden border-2 border-transparent hover:border-primary transition-all p-4 shadow-sm hover:shadow-md">
+<img alt="Modelo Loro" class="w-full aspect-square object-cover rounded-2xl mb-4" src="./VYORAIMG/maceta_victor.png"/>
+<h4 class="font-headline-sm text-center">Loro</h4>
+</div>
+</div>
+</div>
+<div class="max-w-2xl mx-auto glass-card p-8 lg:p-12 rounded-[2rem] text-center transition-opacity duration-300" id="model-description">
+<h3 class="font-headline-md text-primary mb-4" id="desc-title">Modelo</h3>
+<p class="font-body-lg text-on-surface-variant" id="desc-text">ELIGE TU MODELO PARA LEER LA DESCRIPCIÓN</p>
+</div>
+</section>
+<!-- Section: Cuidados -->
+<section class="section-content" id="section-cuidados">
+<div class="bg-white rounded-[2rem] lg:rounded-[3rem] p-8 lg:p-20 shadow-sm border border-surface-container-high">
+<h2 class="font-display-lg text-3xl lg:text-headline-lg text-on-surface mb-8 lg:mb-12 text-center">Guía de Cuidados</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+<div class="p-6 lg:p-8 rounded-2xl bg-primary/5 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">light_mode</span>
+<h4 class="font-headline-sm mb-4">Luz</h4>
+<p class="font-body-md text-on-surface-variant">Requiere luz indirecta brillante. Evita el sol directo intenso del mediodía.</p>
+</div>
+<div class="p-6 lg:p-8 rounded-2xl bg-primary/5 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">water_drop</span>
+<h4 class="font-headline-sm mb-4">Riego</h4>
+<p class="font-body-md text-on-surface-variant">Riega cuando el primer centímetro de sustrato esté seco al tacto. No encharcar.</p>
+</div>
+<div class="p-6 lg:p-8 rounded-2xl bg-primary/5 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">potted_plant</span>
+<h4 class="font-headline-sm mb-4">Sustrato</h4>
+<p class="font-body-md text-on-surface-variant">Usa una mezcla porosa que permita un buen drenaje para evitar la humedad excesiva.</p>
+</div>
+<div class="p-6 lg:p-8 rounded-2xl bg-primary/5 border border-primary/10">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">content_cut</span>
+<h4 class="font-headline-sm mb-4">Poda</h4>
+<p class="font-body-md text-on-surface-variant">Retira las hojas secas para incentivar el crecimiento de nuevos brotes saludables.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Beneficios -->
+<section class="section-content" id="section-benefits">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+<div class="order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<img alt="Menta 1" class="rounded-2xl lg:rounded-3xl shadow-lg w-full aspect-square object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-LF6PqxXiwmShbd2EXfyUR5sA2j6-QOICDp75jEWTWW-BXheNVzYT_hcCti7xhgTKB5raMPAsIwAf9vlzc1-tcGlL4CGO4DnpPgeOvHgDBmiJFLpgL-_hCJ1L3bccMZw6j6lCwE-e24C02edg_3_OcfxKxuQdGIXKtm_RpEdhcMJ5A3LqVy9xMGrKWoj3477xrIQuD0U4Db-UIojzCob-n38TK5enjj7Bje4sNvRBNykkCYEX1coDmfjfvOUMH9XffAFjiS-CVw"/>
+<img alt="Menta 2" class="rounded-2xl lg:rounded-3xl shadow-lg w-full aspect-square object-cover mt-6 lg:mt-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQGgRd2wiNLrGRPG5OHSkhjuq8_HylIWT8aW3bLVav4aIJfXROfATrglJ-_RYqqjPDXMyfYqHsyIiT23I2S50vPqfEOgyj3tVzOHfc9sVw9fmJFjvaZ0ESt6oEbihIABK7UQNOjrDgqkHqr4zoRfx5RrkxtOsQbyUf0cFaRB4TgyJimTYVqPLNouT3rmrIY52fC3QGoqRkyBYBUJ2s8fJHYCAZ6VQnR3DyATxCOuP8cnIjoWLUGrAsTNw49YqJOSy6OK51UkECRA"/>
+</div>
+</div>
+<div class="order-1 lg:order-2 px-4">
+<h2 class="font-display-lg text-3xl lg:text-headline-lg text-on-surface mb-6 lg:mb-8">El poder de la Menta</h2>
+<p class="font-body-lg text-on-surface-variant mb-8">Nuestra planta estrella no solo embellece, sino que aporta bienestar real a tu día a día.</p>
+<ul class="space-y-4 lg:space-y-6">
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full">health_and_safety</span>
+<span class="font-body-md font-medium">Propiedades digestivas y relajantes</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full">air</span>
+<span class="font-body-md font-medium">Aroma refrescante y purificador</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full">sentiment_satisfied</span>
+<span class="font-body-md font-medium">Fácil cultivo para principiantes</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-full">bug_report</span>
+<span class="font-body-md font-medium">Repelente natural de insectos</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Section: Uso -->
+<section class="section-content" id="section-usage">
+<div class="text-center mb-12 lg:mb-16">
+<h2 class="font-display-lg text-3xl lg:text-headline-lg text-on-surface mb-4 lg:mb-6">Guía Práctica de Uso</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto px-4">Convierte tu Vyora en un oasis personal en tres simples pasos.</p>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+<div class="text-center group p-4">
+<div class="w-16 h-16 lg:w-20 lg:h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6 lg:mb-8 text-xl lg:text-2xl font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">1</div>
+<h4 class="font-headline-sm mb-4">Paso 1: Preparación</h4>
+<p class="font-body-md text-on-surface-variant">Desempaqueta con cuidado y prepara el sustrato premium antes de colocarlo en tu nueva maceta Vyora.</p>
+</div>
+<div class="text-center group p-4">
+<div class="w-16 h-16 lg:w-20 lg:h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6 lg:mb-8 text-xl lg:text-2xl font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">2</div>
+<h4 class="font-headline-sm mb-4">Paso 2: La Siembra</h4>
+<p class="font-body-md text-on-surface-variant">Coloca la semilla o el esqueje a la profundidad ideal. Presiona suavemente el sustrato para asegurar contacto.</p>
+</div>
+<div class="text-center group p-4 sm:col-span-2 lg:col-span-1">
+<div class="w-16 h-16 lg:w-20 lg:h-20 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6 lg:mb-8 text-xl lg:text-2xl font-bold group-hover:bg-primary group-hover:text-on-primary transition-all">3</div>
+<h4 class="font-headline-sm mb-4">Paso 3: Colocación</h4>
+<p class="font-body-md text-on-surface-variant max-w-xs mx-auto lg:max-w-none">Cuelga tu Vyora en un lugar con luz filtrada. Se convertirá inmediatamente en el alma de tu habitación.</p>
+</div>
+</div>
+</section>
+<!-- Section: Gallery -->
+<section class="section-content" id="section-gallery">
+<div class="columns-1 sm:columns-2 lg:columns-3 gap-4 lg:gap-8 space-y-4 lg:space-y-8">
+<div class="break-inside-avoid rounded-2xl lg:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow bg-surface-container">
+<img alt="Gallery 1" class="w-full hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-9oa5M8DQtpOqxXQbYFk6aMF4l2wZu1gfU4JzEvcECSILqI8vi6LbtC0Uoh1dyeCP7Jo78F3Aj9IPFAGgZi2vjHuJj4rqwJEShNqejFkCPHQPngxkevQ0X9W_pKdXGKG7SFYMpxcbJnpRK4qHekIXyDoVkGkL2SqM6T33z0YfVyvaO_gYoB77UbPS-FGnvJJ8ZPs9aoEikoP4BDpLnuR2nCaxI7ZQOPZUUVt6Pny0mRl_MgF2JlqEsdp-i0Cs2597Bpmw4RbzdA"/>
+</div>
+<div class="break-inside-avoid rounded-2xl lg:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow bg-surface-container">
+<img alt="Gallery 2" class="w-full hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCB7-OODE__fw3vthjwdSpLH1PecLMtFwQx70h0i6uwD1wp_DklR45T-v0T0j4-ETptVjvuIEmVCtxHNABWx6yDmTWrFR8iPJsr8Or86JyPtLZBehm8vDc9S5lLqVo9WJ-5s0vyk0QXCtQJEb3Pzm5hkdeacyOGm2l6mhelbaGNmTfjLSMxu_Er1w0OMiPCo0R3vmTlmP9PIl7-e6PdYqIaWmNr5J8wrCIBFyf6fDcqyhH7D_Vag8CF6AvIeb0MHXtuXoC8ZAoUA"/>
+</div>
+<div class="break-inside-avoid rounded-2xl lg:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow bg-surface-container">
+<img alt="Gallery 3" class="w-full hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClefEMeRAILOcdAXxX8HHd6le1CJG6ibsgt5JLlWNdtHOeEZhYhh3K8EnxEi7Yv9aPvNbFQ9hk1gBu-cut_Uw-50FPJRscSXQ3qlUaNa5BRMa4jHDKAVGVqjHpAIDdnt90dvrkwQJ_Jr8QY2ezepab1XGmCKGfvfr5Um3xiaZVXezQK0KGwZ9llCIPtZFU91iibYX3jKr66CULbSlLMwLb9R_PNzykZ-WSfCRlFcnyq6H3EWXw4YzyAqgdXALpKbq-3NmwKrwrqQ"/>
+</div>
+<div class="break-inside-avoid rounded-2xl lg:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow bg-surface-container">
+<img alt="Gallery 4" class="w-full hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTecAyRnYOyDcSfjZolHE2qZo6fqSD84VTr_ZHF3DLAKOYDxk1boNHtxE9tobQO7lZQlxpsaIk5e_EYcn5VCJOLdmJEcYePZnnSnoB4D5F59F6yKMrgCzmUNPQL5xODU1EFcSQoqBW9uXb3gVnusxpQt-hp7HNtlhIWE8fvsoQbvfeNj1_4qhBqCuhtZvHaOUIVM-88omo7ev-W-w7KfTiYYEboWH00F39WiOvxbi8NEkyWAUte4i_JlS0VdTb1zyu40ep0EmrWA"/>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="lg:ml-[280px] bg-white px-6 lg:px-12 py-12 lg:py-16 border-t border-surface-container-high">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+<div class="col-span-1 sm:col-span-2">
+<h3 class="font-display-lg text-3xl text-primary mb-4 lg:mb-6">VYORA</h3>
+<p class="font-body-md text-on-surface-variant max-w-sm">Creaciones que conectan tu espacio con la naturaleza. Creemos en hogares que respiran.</p>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface mb-4 lg:mb-6 uppercase tracking-widest">Legal</h5>
+<ul class="space-y-2 lg:space-y-4 font-body-md text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface mb-4 lg:mb-6 uppercase tracking-widest">Contacto</h5>
+<p class="font-bold text-on-surface mb-1">holaVYORA@gmail.com</p>
+<p class="text-on-surface-variant text-sm">México</p>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-12 lg:mt-16 pt-8 border-t border-surface-container-high text-on-surface-variant text-xs lg:text-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+<p>© 2024 VYORA Company. Todos los derechos reservados.</p>
+<p class="font-medium tracking-widest">MX - ES</p>
+</div>
+</footer>
+<script>
+    // Navigation Control
+    function showSection(sectionId, btn) {
+        const sections = document.querySelectorAll('.section-content');
+        sections.forEach(section => section.classList.remove('active'));
+
+        const targetSection = document.getElementById('section-' + sectionId);
+        if (targetSection) {
+            targetSection.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.classList.remove('bg-primary/10', 'text-primary', 'font-bold', 'border-l-4', 'border-primary');
+            link.classList.add('text-on-surface-variant', 'hover:text-primary', 'hover:bg-surface-container-low');
+        });
+
+        // If the btn was passed directly
+        if (btn) {
+            btn.classList.add('bg-primary/10', 'text-primary', 'font-bold', 'border-l-4', 'border-primary');
+            btn.classList.remove('text-on-surface-variant', 'hover:text-primary', 'hover:bg-surface-container-low');
+        }
+
+        // Close sidebar on mobile after selection
+        if (window.innerWidth < 1024) {
+            toggleSidebar(false);
+        }
+    }
+
+    // Sidebar Toggle
+    function toggleSidebar(force) {
+        const sidebar = document.getElementById('main-nav');
+        const overlay = document.getElementById('sidebar-overlay');
+        
+        if (force === false) {
+            sidebar.classList.remove('sidebar-open');
+            overlay.classList.remove('active');
+            document.body.classList.remove('overflow-hidden');
+        } else if (force === true) {
+            sidebar.classList.add('sidebar-open');
+            overlay.classList.add('active');
+            document.body.classList.add('overflow-hidden');
+        } else {
+            const isOpen = sidebar.classList.toggle('sidebar-open');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('overflow-hidden', isOpen);
+        }
+    }
+
+    // Model Selector Logic
+    function selectModel(title, text) {
+        const descriptionContainer = document.getElementById('model-description');
+        const titleEl = document.getElementById('desc-title');
+        const textEl = document.getElementById('desc-text');
+        
+        // Simple fade effect
+        descriptionContainer.style.opacity = '0';
+        descriptionContainer.style.transform = 'translateY(10px)';
+        
+        setTimeout(() => {
+            titleEl.textContent = `Modelo ${title}`;
+            textEl.textContent = text;
+            descriptionContainer.style.opacity = '1';
+            descriptionContainer.style.transform = 'translateY(0)';
+        }, 300);
+    }
+
+    // Initialize mobile visibility correctly on resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 1024) {
+            toggleSidebar(false);
+        }
+    });
+</script>
+</body></html>
